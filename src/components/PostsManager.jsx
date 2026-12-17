@@ -35,7 +35,6 @@ function saveCrudState(state) {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {
-    // localStorage შეიძლება დაბლოკილი იყოს კონფიდენციალურობის რეჟიმში
   }
 }
 
@@ -85,7 +84,6 @@ export default function PostsManager({
         return;
       }
 
-      // თუ სერვერზე მონაცემები ვერ ჩაიტვირთა, ვცდილობთ ბრაუზერიდან წამოღებას (CSR)
       const { posts: clientPosts, error } = await fetchPostsSafe(18);
       if (!active) return;
 
@@ -209,7 +207,7 @@ export default function PostsManager({
         );
         setFeedback({
           type: "success",
-          text: `სტატია #${editingPostId} წარმატებით განახლდა (PUT მოთხოვნა გაიგზავნა).`,
+          text: `სტატია #${editingPostId} წარმატებით განახლდა.`,
         });
       } else {
         const uniqueLocalId = Date.now();
@@ -220,7 +218,6 @@ export default function PostsManager({
           userId: 1,
         });
 
-        // უნიკალური ID იმისთვის, რომ რამდენიმე ახალი პოსტი ერთმანეთს არ დაემთხვეს
         const postWithUniqueId = {
           ...created,
           id: saved.created.some((p) => p.id === created.id)
@@ -234,7 +231,7 @@ export default function PostsManager({
         setPosts((prev) => [postWithUniqueId, ...prev]);
         setFeedback({
           type: "success",
-          text: "ახალი სტატია წარმატებით შეიქმნა და დაემატა სიაში (POST მოთხოვნა გაიგზავნა).",
+          text: "ახალი სტატია წარმატებით გამოქვეყნდა.",
         });
       }
 
@@ -270,7 +267,7 @@ export default function PostsManager({
       );
       setFeedback({
         type: "success",
-        text: `სტატია #${postId} წაიშალა (DELETE მოთხოვნა გაიგზავნა).`,
+        text: `სტატია #${postId} წარმატებით წაიშალა.`,
       });
     } catch (err) {
       setFeedback({
@@ -284,7 +281,6 @@ export default function PostsManager({
 
   return (
     <div className="space-y-8">
-      {/* მართვის პანელი */}
       <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
           <div className="flex flex-1 flex-col gap-3 sm:flex-row">
@@ -338,7 +334,6 @@ export default function PostsManager({
           </div>
         </div>
 
-        {/* შეტყობინებები (Conditional Rendering) */}
         {apiError && (
           <div
             role="alert"
@@ -362,7 +357,6 @@ export default function PostsManager({
         )}
       </section>
 
-      {/* Create / Edit ფორმა (Conditional Rendering) */}
       {isFormOpen && (
         <section
           aria-labelledby="crud-form-heading"
@@ -470,7 +464,6 @@ export default function PostsManager({
         </section>
       )}
 
-      {/* შედეგების რაოდენობა */}
       <div className="flex items-center justify-between text-sm text-slate-600 dark:text-slate-400">
         <p>
           ნაჩვენებია <strong className="text-slate-900 dark:text-white">{filteredPosts.length}</strong>{" "}
@@ -490,7 +483,6 @@ export default function PostsManager({
         )}
       </div>
 
-      {/* სტატიების სია (.map და Conditional Rendering) */}
       {filteredPosts.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center dark:border-slate-700 dark:bg-slate-900">
           <h3 className="text-lg font-semibold text-slate-900 dark:text-white">

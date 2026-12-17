@@ -53,7 +53,7 @@ export default function HomeTopicExplorer() {
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <span className="text-xs font-semibold tracking-wider text-blue-600 uppercase dark:text-blue-400">
-            ინტერაქტიული გზამკვლევი (CSR)
+            თემების მიმოხილვა
           </span>
           <h2
             id="topics-heading"

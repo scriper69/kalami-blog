@@ -4,10 +4,10 @@ import HomeTopicExplorer from "@/components/HomeTopicExplorer";
 import { fetchPostsSafe } from "@/lib/postsApi";
 
 const BLOG_STATS = [
-  { label: "სტატიების არქივი", value: "100+" },
-  { label: "მუშაობის რეჟიმი", value: "SSR & CSR" },
-  { label: "CRUD ფუნქციონალი", value: "სრული" },
-  { label: "რესპონსიული დიზაინი", value: "100%" },
+  { label: "გამოქვეყნებული სტატია", value: "100+" },
+  { label: "ძირითადი რუბრიკა", value: "4" },
+  { label: "ავტორები", value: "10+" },
+  { label: "სტატიების დამატება", value: "ღიაა" },
 ];
 
 async function FeaturedPostsSection() {
@@ -94,17 +94,16 @@ function FeaturedPostsFallback() {
 export default function HomePage() {
   return (
     <div className="mx-auto max-w-6xl space-y-14 px-4 py-10 sm:px-6 sm:py-14">
-      {/* Hero სექცია */}
       <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 px-6 py-12 text-white shadow-lg sm:px-12 sm:py-16">
         <div className="max-w-2xl">
           <span className="inline-flex items-center rounded-full border border-blue-400/30 bg-blue-500/20 px-3.5 py-1 text-xs font-medium text-blue-200">
-            პერსონალური ტექ-ბლოგი • Next.js App Router
+            პერსონალური ტექ-ბლოგი
           </span>
           <h1 className="mt-5 text-3xl leading-tight font-extrabold tracking-tight sm:text-5xl">
             იდეები, კოდი და ისტორიები თანამედროვე ვებზე
           </h1>
           <p className="mt-4 text-base text-slate-300 sm:text-lg">
-            „კალამი.ბლოგი“ არის სივრცე, სადაც თავმოყრილია სტატიები, ტექნიკური ჩანაწერები და ინტერაქტიული პოსტების მართვის სისტემა სრული CRUD შესაძლებლობებით.
+            „კალამი.ბლოგი“ არის სივრცე, სადაც თავმოყრილია სტატიები, ტექნიკური ჩანაწერები და მოსაზრებები ვებ-ტექნოლოგიებსა და დიზაინზე.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
@@ -112,19 +111,18 @@ export default function HomePage() {
               href="/posts"
               className="rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-500"
             >
-              სტატიების ნახვა და მართვა
+              სტატიების ნახვა
             </Link>
             <Link
               href="/about"
               className="rounded-xl border border-white/20 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition-colors hover:bg-white/20"
             >
-              პროექტის შესახებ
+              ჩვენ შესახებ
             </Link>
           </div>
         </div>
       </section>
 
-      {/* სტატისტიკა */}
       <section aria-label="ბლოგის მაჩვენებლები" className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         {BLOG_STATS.map((stat) => (
           <div
@@ -141,12 +139,11 @@ export default function HomePage() {
         ))}
       </section>
 
-      {/* სერვერზე წამოღებული რჩეული სტატიები (SSR) */}
       <section aria-labelledby="featured-posts-heading" className="space-y-6">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
             <span className="text-xs font-semibold tracking-wider text-blue-600 uppercase dark:text-blue-400">
-              სერვერული რენდერინგი (SSR)
+              რჩეული პუბლიკაციები
             </span>
             <h2
               id="featured-posts-heading"
@@ -159,7 +156,7 @@ export default function HomePage() {
             href="/posts"
             className="text-sm font-semibold text-blue-600 hover:underline dark:text-blue-400"
           >
-            ყველა სტატია და CRUD მართვა →
+            ყველა სტატია →
           </Link>
         </div>
 
@@ -168,7 +165,6 @@ export default function HomePage() {
         </Suspense>
       </section>
 
-      {/* კლიენტის ინტერაქტიული სექცია (CSR) */}
       <HomeTopicExplorer />
     </div>
   );

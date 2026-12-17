@@ -8,20 +8,20 @@ export const metadata = {
 
 const TECH_STACK = [
   {
-    name: "Next.js App Router",
-    role: "ფაილებზე დაფუძნებული მარშრუტიზაცია, SSR, error.jsx, loading.jsx და not-found.jsx.",
+    name: "Next.js და React",
+    role: "სწრაფი ნავიგაცია, დინამიური გვერდები და გამართული მომხმარებლის გამოცდილება.",
   },
   {
-    name: "React Hooks (CSR)",
-    role: "useState და useEffect ინტერაქტიული ძიების, ფორმების და CRUD მართვისთვის.",
+    name: "ინტერაქტიული ძიება",
+    role: "სტატიების მარტივი გაფილტვრა კატეგორიებისა და საკვანძო სიტყვების მიხედვით.",
   },
   {
-    name: "Tailwind CSS",
-    role: "რესპონსიული ბადე, მობილური ნავიგაცია და თანამედროვე UI კომპონენტები.",
+    name: "ადაპტური დიზაინი",
+    role: "მორგებული ინტერფეისი როგორც დესკტოპისთვის, ისე ტელეფონისა და პლანშეტისთვის.",
   },
   {
-    name: "REST API ინტეგრაცია",
-    role: "GET, POST, PUT და DELETE მოთხოვნები JSONPlaceholder სერვისთან.",
+    name: "სტატიების მართვა",
+    role: "ახალი ჩანაწერების დამატება, რედაქტირება, წაშლა და კომენტარების სისტემა.",
   },
 ];
 
@@ -33,10 +33,10 @@ export default function AboutPage() {
           ჩვენ შესახებ
         </span>
         <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-          პერსონალური ბლოგი, შექმნილი თანამედროვე სტანდარტებით
+          პერსონალური ბლოგი ტექნოლოგიებსა და იდეებზე
         </h1>
         <p className="max-w-3xl text-base text-slate-600 sm:text-lg dark:text-slate-300">
-          „კალამი.ბლოგი“ წარმოადგენს მესამე მოდულის ფინალურ პროექტს. მისი მთავარი მიზანია აჩვენოს სემანტიკური ვებ-გვერდის, რესპონსიული დიზაინის, სერვერული და კლიენტური რენდერინგისა და სრული CRUD ოპერაციების ერთიანი არქიტექტურა.
+          „კალამი.ბლოგი“ შეიქმნა იმისთვის, რომ გააერთიანოს საინტერესო სტატიები ვებ-დეველოპმენტზე, დიზაინსა და თანამედროვე ციფრულ კულტურაზე ერთ მარტივ და მოსახერხებელ პლატფორმაზე.
         </p>
       </section>
 
@@ -45,7 +45,7 @@ export default function AboutPage() {
           id="stack-heading"
           className="text-2xl font-bold text-slate-900 dark:text-white"
         >
-          გამოყენებული ტექნოლოგიები
+          რით გამოირჩევა პლატფორმა
         </h2>
 
         <div className="grid gap-4 sm:grid-cols-2">

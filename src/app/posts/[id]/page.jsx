@@ -22,7 +22,6 @@ async function PostDetailContent({ params }) {
     notFound();
   }
 
-  // 100-ზე მეტი ID ნიშნავს მომხმარებლის მიერ CRUD ფორმით შექმნილ ლოკალურ პოსტს
   if (numericId > 100) {
     return <LocalPostViewer postId={id} />;
   }
@@ -68,13 +67,6 @@ async function PostDetailContent({ params }) {
 
         <div className="mt-6 space-y-4 text-base leading-relaxed text-slate-700 sm:text-lg dark:text-slate-300">
           <p>{post.body}</p>
-          <p>
-            ეს სტატია ჩაიტვირთა სერვერზე დინამიური მარშრუტის{" "}
-            <code className="rounded bg-slate-100 px-1.5 py-0.5 text-sm dark:bg-slate-800">
-              /posts/{post.id}
-            </code>{" "}
-            საშუალებით (SSR), ხოლო ქვემოთ მოცემული მოწონებისა და კომენტარების სექცია მუშაობს კლიენტის მხარეს (CSR).
-          </p>
         </div>
       </article>
 

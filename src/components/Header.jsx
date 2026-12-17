@@ -40,7 +40,6 @@ export default function Header() {
           </span>
         </Link>
 
-        {/* დესკტოპ ნავიგაცია */}
         <nav aria-label="მთავარი ნავიგაცია" className="hidden md:block">
           <ul className="flex items-center gap-1.5">
             {NAV_LINKS.map((link) => {
@@ -63,7 +62,6 @@ export default function Header() {
           </ul>
         </nav>
 
-        {/* მობილური მენიუს ღილაკი */}
         <button
           type="button"
           onClick={() => setIsMenuOpen((prev) => !prev)}
@@ -84,7 +82,6 @@ export default function Header() {
         </button>
       </div>
 
-      {/* მობილური ნავიგაცია (Conditional Rendering) */}
       {isMenuOpen && (
         <nav
           id="mobile-navigation"

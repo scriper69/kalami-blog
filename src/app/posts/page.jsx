@@ -43,13 +43,13 @@ export default function PostsPage() {
     <div className="mx-auto max-w-6xl space-y-8 px-4 py-10 sm:px-6 sm:py-12">
       <section className="space-y-2">
         <span className="inline-block rounded-full bg-blue-50 px-3.5 py-1 text-xs font-semibold text-blue-700 dark:bg-blue-950/70 dark:text-blue-300">
-          სტატიების კატალოგი და CRUD
+          სტატიების კატალოგი
         </span>
         <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
           ბლოგის სტატიები
         </h1>
         <p className="max-w-2xl text-sm text-slate-600 sm:text-base dark:text-slate-400">
-          საწყისი მონაცემები იტვირთება სერვერზე (SSR), ხოლო ძიება, ფილტრაცია, ახალი სტატიის შექმნა, რედაქტირება და წაშლა მუშაობს ინტერაქტიულად ბრაუზერში (CSR + REST API).
+          მოძებნეთ სასურველი სტატია კატეგორიის მიხედვით, დაამატეთ ახალი ჩანაწერი ან განაახლეთ არსებული პუბლიკაციები.
         </p>
       </section>
 

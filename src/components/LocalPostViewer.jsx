@@ -32,7 +32,6 @@ export default function LocalPostViewer({ postId }) {
           }
         }
       } catch {
-        // იგნორირება
       } finally {
         if (active) {
           setChecked(true);

@@ -68,10 +68,7 @@ export default function Footer() {
             პლატფორმა
           </h2>
           <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
-            აწყობილია Next.js App Router-ით, SSR/CSR კომპონენტებით და სრული CRUD მხარდაჭერით.
-          </p>
-          <p className="mt-2 text-xs text-slate-500 dark:text-slate-500">
-            API წყარო: JSONPlaceholder REST API
+            ტექნოლოგიური ჩანაწერები, პრაქტიკული სტატიები და იდეების გაზიარება ყოველდღიურად.
           </p>
         </div>
       </div>
@@ -79,7 +76,7 @@ export default function Footer() {
       <div className="border-t border-slate-200/80 py-5 dark:border-slate-800/80">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 text-xs text-slate-500 sm:flex-row sm:px-6 dark:text-slate-400">
           <p>© {currentYear} კალამი.ბლოგი — ყველა უფლება დაცულია.</p>
-          <p>შექმნილია მესამე მოდულის ფინალური პროექტისთვის</p>
+          <p>შექმნილია თბილისში</p>
         </div>
       </div>
     </footer>

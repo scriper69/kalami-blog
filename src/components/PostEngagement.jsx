@@ -30,7 +30,6 @@ export default function PostEngagement({
           setLikesCount(13);
         }
       } catch {
-        // იგნორირება თუ localStorage მიუწვდომელია
       }
     }
 
@@ -47,7 +46,6 @@ export default function PostEngagement({
     try {
       window.localStorage.setItem(`kalami_like_${postId}`, String(nextLiked));
     } catch {
-      // იგნორირება
     }
   };
 
@@ -91,7 +89,6 @@ export default function PostEngagement({
 
   return (
     <section aria-labelledby="engagement-heading" className="space-y-8">
-      {/* მოწონების პანელი */}
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <div>
           <h2
@@ -123,7 +120,6 @@ export default function PostEngagement({
         </button>
       </div>
 
-      {/* კომენტარების დამატება */}
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <h3 className="text-lg font-bold text-slate-900 dark:text-white">
           კომენტარები ({comments.length})
@@ -184,7 +180,6 @@ export default function PostEngagement({
           </button>
         </form>
 
-        {/* კომენტარების სია */}
         {comments.length === 0 ? (
           <p className="mt-6 rounded-xl bg-slate-50 p-4 text-sm text-slate-600 dark:bg-slate-950/60 dark:text-slate-400">
             ამ სტატიაზე კომენტარები ჯერ არ არის — იყავით პირველი!

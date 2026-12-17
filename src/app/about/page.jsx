@@ -3,10 +3,10 @@ import AuthorHighlights from "@/components/AuthorHighlights";
 
 export const metadata = {
   title: "ჩვენ შესახებ",
-  description: "გაიგეთ მეტი კალამი.ბლოგის მიზნების, ტექნოლოგიებისა და არქიტექტურის შესახებ.",
+  description: "გაიგეთ მეტი კალამის იდეისა და მიმართულებების შესახებ.",
 };
 
-const TECH_STACK = [
+const HIGHLIGHTS = [
   {
     name: "Next.js და React",
     role: "სწრაფი ნავიგაცია, დინამიური გვერდები და გამართული მომხმარებლის გამოცდილება.",
@@ -16,49 +16,46 @@ const TECH_STACK = [
     role: "სტატიების მარტივი გაფილტვრა კატეგორიებისა და საკვანძო სიტყვების მიხედვით.",
   },
   {
-    name: "ადაპტური დიზაინი",
-    role: "მორგებული ინტერფეისი როგორც დესკტოპისთვის, ისე ტელეფონისა და პლანშეტისთვის.",
+    name: "ადაპტური განლაგება",
+    role: "სუფთა კითხვის გამოცდილება როგორც დესკტოპისთვის, ისე ტელეფონისა და პლანშეტისთვის.",
   },
   {
     name: "სტატიების მართვა",
-    role: "ახალი ჩანაწერების დამატება, რედაქტირება, წაშლა და კომენტარების სისტემა.",
+    role: "ახალი ჩანაწერების დამატება, რედაქტირება, წაშლა და კომენტარების დატოვება.",
   },
 ];
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-5xl space-y-12 px-4 py-10 sm:px-6 sm:py-14">
-      <section className="space-y-4">
-        <span className="inline-block rounded-full bg-blue-50 px-3.5 py-1 text-xs font-semibold text-blue-700 dark:bg-blue-950/70 dark:text-blue-300">
+    <div className="mx-auto max-w-5xl space-y-12 px-4 py-10 sm:px-6 sm:py-12">
+      <section className="border-b border-stone-300 pb-8 dark:border-stone-800">
+        <h1 className="text-3xl font-extrabold tracking-tight text-stone-900 sm:text-4xl dark:text-stone-100">
           ჩვენ შესახებ
-        </span>
-        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-          პერსონალური ბლოგი ტექნოლოგიებსა და იდეებზე
         </h1>
-        <p className="max-w-3xl text-base text-slate-600 sm:text-lg dark:text-slate-300">
-          „კალამი.ბლოგი“ შეიქმნა იმისთვის, რომ გააერთიანოს საინტერესო სტატიები ვებ-დეველოპმენტზე, დიზაინსა და თანამედროვე ციფრულ კულტურაზე ერთ მარტივ და მოსახერხებელ პლატფორმაზე.
+        <p className="mt-3 max-w-3xl text-base text-stone-600 dark:text-stone-400">
+          „კალამი“ შეიქმნა იმისთვის, რომ გააერთიანოს საინტერესო სტატიები ვებ-დეველოპმენტზე, დიზაინსა და თანამედროვე ციფრულ კულტურაზე ერთ მარტივ, წასაკითხად კომფორტულ სივრცეში.
         </p>
       </section>
 
       <section aria-labelledby="stack-heading" className="space-y-5">
         <h2
           id="stack-heading"
-          className="text-2xl font-bold text-slate-900 dark:text-white"
+          className="text-xl font-bold text-stone-900 sm:text-2xl dark:text-stone-100"
         >
-          რით გამოირჩევა პლატფორმა
+          რას ნახავთ პლატფორმაზე
         </h2>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          {TECH_STACK.map((tech) => (
+          {HIGHLIGHTS.map((item) => (
             <article
-              key={tech.name}
-              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+              key={item.name}
+              className="rounded-md border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-[#1c1a17]"
             >
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                {tech.name}
+              <h3 className="text-base font-bold text-stone-900 dark:text-stone-100">
+                {item.name}
               </h3>
-              <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                {tech.role}
+              <p className="mt-1.5 text-sm text-stone-600 dark:text-stone-400">
+                {item.role}
               </p>
             </article>
           ))}
@@ -67,23 +64,25 @@ export default function AboutPage() {
 
       <AuthorHighlights />
 
-      <section className="flex flex-col items-start justify-between gap-4 rounded-2xl bg-blue-600 p-6 text-white sm:flex-row sm:items-center sm:p-8">
+      <section className="flex flex-col items-start justify-between gap-4 rounded-md border border-stone-300 bg-[#f0ede6] p-6 sm:flex-row sm:items-center dark:border-stone-800 dark:bg-[#191714]">
         <div>
-          <h2 className="text-xl font-bold">გაქვთ იდეა ან კითხვა?</h2>
-          <p className="mt-1 text-sm text-blue-100">
-            დაგვიკავშირდით კონტაქტის გვერდიდან ან გაეცანით სტატიების სრულ სიას.
+          <h2 className="text-lg font-bold text-stone-900 dark:text-stone-100">
+            გაქვთ იდეა ან კითხვა?
+          </h2>
+          <p className="mt-1 text-sm text-stone-600 dark:text-stone-400">
+            მოგვწერეთ კონტაქტის გვერდიდან ან გადახედეთ სტატიების არქივს.
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
           <Link
             href="/posts"
-            className="rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-blue-700 transition-colors hover:bg-blue-50"
+            className="rounded-md bg-stone-900 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-700 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-orange-500 dark:hover:text-white"
           >
             სტატიები
           </Link>
           <Link
             href="/contact"
-            className="rounded-xl border border-white/30 bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-800"
+            className="rounded-md border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-800 hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800"
           >
             კონტაქტი
           </Link>

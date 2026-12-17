@@ -6,7 +6,7 @@ const TABS = [
   {
     id: "story",
     label: "ბლოგის იდეა",
-    heading: "რატომ შევქმენით კალამი.ბლოგი?",
+    heading: "რატომ შევქმენით კალამი?",
     content:
       "ეს სივრცე აერთიანებს პერსონალურ ჩანაწერებს, ტექნიკურ სტატიებსა და პრაქტიკულ გამოცდილებას. მკითხველს შეუძლია გაეცნოს ახალ მასალებს, დატოვოს კომენტარი და თავად გამოაქვეყნოს პოსტები.",
   },
@@ -34,39 +34,41 @@ export default function AuthorHighlights() {
   return (
     <section
       aria-labelledby="about-tabs-heading"
-      className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-slate-900"
+      className="rounded-md border border-stone-200 bg-white p-6 dark:border-stone-800 dark:bg-[#1c1a17]"
     >
-      <h2
-        id="about-tabs-heading"
-        className="text-xl font-bold text-slate-900 sm:text-2xl dark:text-white"
-      >
-        პროექტის დეტალები ინტერაქტიულად
-      </h2>
+      <div className="flex flex-col justify-between gap-4 border-b border-stone-200 pb-4 sm:flex-row sm:items-end dark:border-stone-800">
+        <h2
+          id="about-tabs-heading"
+          className="text-xl font-bold text-stone-900 dark:text-stone-100"
+        >
+          დეტალები მოკლედ
+        </h2>
 
-      <div className="mt-4 flex flex-wrap gap-2" role="tablist">
-        {TABS.map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            role="tab"
-            aria-selected={activeTab === tab.id}
-            onClick={() => setActiveTab(tab.id)}
-            className={`rounded-xl px-4 py-2 text-sm font-medium transition-colors ${
-              activeTab === tab.id
-                ? "bg-blue-600 text-white"
-                : "bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
+        <div className="flex flex-wrap gap-4" role="tablist">
+          {TABS.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`border-b-2 pb-1 text-sm transition-colors ${
+                activeTab === tab.id
+                  ? "border-orange-700 font-semibold text-stone-900 dark:border-orange-500 dark:text-white"
+                  : "border-transparent text-stone-500 hover:text-stone-800 dark:text-stone-400 dark:hover:text-stone-200"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
       </div>
 
-      <article className="mt-5 rounded-xl bg-slate-50 p-5 dark:bg-slate-950/60">
-        <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
+      <article className="mt-5">
+        <h3 className="text-base font-bold text-stone-900 dark:text-stone-100">
           {currentTab.heading}
         </h3>
-        <p className="mt-2 text-sm leading-relaxed text-slate-700 sm:text-base dark:text-slate-300">
+        <p className="mt-2 text-sm leading-relaxed text-stone-700 sm:text-base dark:text-stone-300">
           {currentTab.content}
         </p>
       </article>

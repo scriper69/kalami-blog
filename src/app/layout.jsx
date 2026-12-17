@@ -33,7 +33,7 @@ export default function RootLayout({ children }) {
       <body className="flex min-h-full flex-col bg-[var(--background)] text-[var(--foreground)]">
         <Suspense
           fallback={
-            <header className="h-[65px] border-b border-slate-200/80 bg-white/90 dark:border-slate-800 dark:bg-slate-950/90" />
+            <header className="h-[61px] border-b border-stone-200 bg-[#f7f5f0] dark:border-stone-800 dark:bg-[#141311]" />
           }
         >
           <Header />

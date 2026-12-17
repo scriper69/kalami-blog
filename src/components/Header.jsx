@@ -23,35 +23,27 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/90">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+    <header className="border-b border-stone-200 bg-[#f7f5f0] dark:border-stone-800 dark:bg-[#141311]">
+      <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 sm:px-6">
         <Link
           href="/"
-          className="group flex items-center gap-2.5 text-lg font-bold tracking-tight text-slate-900 dark:text-white"
+          className="text-xl font-extrabold tracking-tight text-stone-900 dark:text-stone-100"
         >
-          <span
-            aria-hidden="true"
-            className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-sm font-extrabold text-white shadow-sm transition-transform group-hover:scale-105"
-          >
-            კ
-          </span>
-          <span>
-            კალამი<span className="text-blue-600 dark:text-blue-400">.ბლოგი</span>
-          </span>
+          კალამი<span className="text-orange-700 dark:text-orange-500">.</span>
         </Link>
 
         <nav aria-label="მთავარი ნავიგაცია" className="hidden md:block">
-          <ul className="flex items-center gap-1.5">
+          <ul className="flex items-center gap-6">
             {NAV_LINKS.map((link) => {
               const active = isActiveLink(link.href);
               return (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+                    className={`border-b-2 pb-1 text-sm transition-colors ${
                       active
-                        ? "bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300"
-                        : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white"
+                        ? "border-orange-700 font-semibold text-stone-900 dark:border-orange-500 dark:text-white"
+                        : "border-transparent text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100"
                     }`}
                   >
                     {link.label}
@@ -68,7 +60,7 @@ export default function Header() {
           aria-expanded={isMenuOpen}
           aria-controls="mobile-navigation"
           aria-label={isMenuOpen ? "მენიუს დახურვა" : "მენიუს გახსნა"}
-          className="inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 text-slate-700 transition-colors hover:bg-slate-100 md:hidden dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+          className="inline-flex items-center justify-center rounded-md border border-stone-300 p-2 text-stone-700 hover:bg-stone-200/60 md:hidden dark:border-stone-700 dark:text-stone-200 dark:hover:bg-stone-800"
         >
           {isMenuOpen ? (
             <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -86,7 +78,7 @@ export default function Header() {
         <nav
           id="mobile-navigation"
           aria-label="მობილური ნავიგაცია"
-          className="border-t border-slate-200 bg-white px-4 py-3 md:hidden dark:border-slate-800 dark:bg-slate-950"
+          className="border-t border-stone-200 bg-[#f7f5f0] px-4 py-3 md:hidden dark:border-stone-800 dark:bg-[#141311]"
         >
           <ul className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => {
@@ -96,10 +88,10 @@ export default function Header() {
                   <Link
                     href={link.href}
                     onClick={() => setIsMenuOpen(false)}
-                    className={`block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                    className={`block rounded-md px-3 py-2 text-sm ${
                       active
-                        ? "bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300"
-                        : "text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+                        ? "bg-stone-200/70 font-semibold text-stone-900 dark:bg-stone-800 dark:text-white"
+                        : "text-stone-700 hover:bg-stone-200/40 dark:text-stone-300 dark:hover:bg-stone-800/60"
                     }`}
                   >
                     {link.label}

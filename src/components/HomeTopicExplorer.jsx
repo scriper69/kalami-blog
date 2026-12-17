@@ -6,35 +6,35 @@ import Link from "next/link";
 const TOPICS = [
   {
     id: "all",
-    title: "ყველა მიმართულება",
+    title: "ყველა თემა",
     description:
-      "გაეცანით ჩვენს სრულ არქივს — ვებ-დეველოპმენტიდან დაწყებული, UI/UX დიზაინითა და კარიერული რჩევებით დასრულებული.",
+      "გაეცანით ჩვენს არქივს — ვებ-დეველოპმენტიდან დაწყებული, ინტერფეისების დიზაინითა და პრაქტიკული რჩევებით დასრულებული.",
     highlights: [
-      "App Router და სერვერული კომპონენტების პრაქტიკა",
-      "REST API ინტეგრაცია და CRUD ოპერაციები",
-      "რესპონსიული და სემანტიკური HTML სტრუქტურა",
+      "Next.js და React-ის პრაქტიკული მაგალითები",
+      "REST API-სთან მუშაობა და სტატიების მართვა",
+      "სუფთა, წაკითხვადი და მარტივი HTML სტრუქტურა",
     ],
   },
   {
     id: "nextjs",
-    title: "Next.js & SSR",
+    title: "Next.js და კოდი",
     description:
-      "როგორ მუშაობს Server-Side Rendering, Client Components და დინამიური მარშრუტები რეალურ პროექტებში.",
+      "სტატიები სერვერული და კლიენტური კომპონენტების, დინამიური მარშრუტებისა და აპლიკაციის წარმადობის შესახებ.",
     highlights: [
-      "სწრაფი პირველი ჩატვირთვა სერვერიდან",
-      "loading.jsx და error.jsx საზღვრები",
-      "დინამიური სეგმენტები /posts/[id] ფორმატში",
+      "სწრაფი ჩატვირთვა და მონაცემების წამოღება",
+      "შეცდომებისა და ჩატვირთვის გვერდების დამუშავება",
+      "დინამიური ბმულები თითოეული პოსტისთვის",
     ],
   },
   {
     id: "design",
-    title: "დიზაინი და UX",
+    title: "დიზაინი",
     description:
-      "მარტივი, სუფთა და მობილურზე მორგებული ინტერფეისების შექმნა Tailwind CSS-ის გამოყენებით.",
+      "როგორ შევქმნათ მოსახერხებელი ინტერფეისი, რომელიც კარგად იკითხება როგორც კომპიუტერზე, ისე ტელეფონში.",
     highlights: [
-      "მკაფიო ტიპოგრაფია ქართული შრიფტებით",
-      "მომხმარებელზე მორგებული ფორმები და უკუკავშირი",
-      "ხელმისაწვდომობა და სემანტიკური ტეგები",
+      "ქართული ტიპოგრაფია და სწორი ინტერვალები",
+      "მარტივი და გასაგები ფორმები",
+      "მობილურ ეკრანებზე მორგებული განლაგება",
     ],
   },
 ];
@@ -48,22 +48,17 @@ export default function HomeTopicExplorer() {
   return (
     <section
       aria-labelledby="topics-heading"
-      className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-slate-900"
+      className="rounded-md border border-stone-200 bg-white p-6 dark:border-stone-800 dark:bg-[#1c1a17]"
     >
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <div>
-          <span className="text-xs font-semibold tracking-wider text-blue-600 uppercase dark:text-blue-400">
-            თემების მიმოხილვა
-          </span>
-          <h2
-            id="topics-heading"
-            className="mt-1 text-2xl font-bold text-slate-900 dark:text-white"
-          >
-            რა თემებზე ვწერთ ბლოგზე?
-          </h2>
-        </div>
+      <div className="flex flex-col justify-between gap-4 border-b border-stone-200 pb-4 sm:flex-row sm:items-end dark:border-stone-800">
+        <h2
+          id="topics-heading"
+          className="text-xl font-bold text-stone-900 dark:text-stone-100"
+        >
+          თემები ბლოგზე
+        </h2>
 
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label="ბლოგის თემები">
+        <div className="flex flex-wrap gap-4" role="tablist" aria-label="ბლოგის თემები">
           {TOPICS.map((topic) => {
             const isSelected = topic.id === selectedTopicId;
             return (
@@ -73,10 +68,10 @@ export default function HomeTopicExplorer() {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setSelectedTopicId(topic.id)}
-                className={`rounded-xl px-4 py-2 text-sm font-medium transition-colors ${
+                className={`border-b-2 pb-1 text-sm transition-colors ${
                   isSelected
-                    ? "bg-blue-600 text-white shadow-sm"
-                    : "bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                    ? "border-orange-700 font-semibold text-stone-900 dark:border-orange-500 dark:text-white"
+                    : "border-transparent text-stone-500 hover:text-stone-800 dark:text-stone-400 dark:hover:text-stone-200"
                 }`}
               >
                 {topic.title}
@@ -86,32 +81,23 @@ export default function HomeTopicExplorer() {
         </div>
       </div>
 
-      <div className="mt-6 rounded-xl bg-slate-50 p-5 dark:bg-slate-950/60">
-        <p className="text-base text-slate-700 dark:text-slate-300">
+      <div className="mt-5 space-y-4">
+        <p className="text-sm leading-relaxed text-stone-700 sm:text-base dark:text-stone-300">
           {activeTopic.description}
         </p>
 
-        <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+        <ul className="space-y-2 border-l-2 border-orange-700/40 pl-4 text-sm text-stone-700 dark:border-orange-500/40 dark:text-stone-300">
           {activeTopic.highlights.map((item) => (
-            <li
-              key={item}
-              className="flex items-start gap-2.5 rounded-lg border border-slate-200/80 bg-white p-3.5 text-sm text-slate-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
-            >
-              <span
-                aria-hidden="true"
-                className="mt-1 h-2 w-2 shrink-0 rounded-full bg-blue-600"
-              />
-              <span>{item}</span>
-            </li>
+            <li key={item}>{item}</li>
           ))}
         </ul>
 
-        <div className="mt-5 flex justify-end">
+        <div className="pt-2">
           <Link
             href="/posts"
-            className="text-sm font-semibold text-blue-600 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+            className="text-sm font-semibold text-orange-700 hover:underline dark:text-orange-400"
           >
-            ყველა სტატიის ნახვა →
+            გადასვლა სტატიებზე →
           </Link>
         </div>
       </div>

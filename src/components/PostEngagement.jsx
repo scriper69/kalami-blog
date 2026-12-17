@@ -75,7 +75,7 @@ export default function PostEngagement({
       setCommentBody("");
       setStatusMessage({
         type: "success",
-        text: "თქვენი კომენტარი წარმატებით დაემატა.",
+        text: "თქვენი კომენტარი დაემატა.",
       });
     } catch (err) {
       setStatusMessage({
@@ -88,17 +88,17 @@ export default function PostEngagement({
   };
 
   return (
-    <section aria-labelledby="engagement-heading" className="space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+    <section aria-labelledby="engagement-heading" className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-md border border-stone-200 bg-white p-4 dark:border-stone-800 dark:bg-[#1c1a17]">
         <div>
           <h2
             id="engagement-heading"
-            className="text-base font-bold text-slate-900 dark:text-white"
+            className="text-sm font-bold text-stone-900 dark:text-stone-100"
           >
             მოგეწონათ სტატია?
           </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            დატოვეთ რეაქცია ან დაამატეთ კომენტარი ქვემოთ
+          <p className="text-xs text-stone-500 dark:text-stone-400">
+            დატოვეთ რეაქცია ან კომენტარი
           </p>
         </div>
 
@@ -106,27 +106,25 @@ export default function PostEngagement({
           type="button"
           onClick={toggleLike}
           aria-pressed={liked}
-          className={`inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-colors ${
+          className={`inline-flex items-center gap-2 rounded-md border px-4 py-2 text-sm font-medium transition-colors ${
             liked
-              ? "bg-rose-600 text-white shadow-sm"
-              : "border border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              ? "border-orange-700 bg-orange-700 text-white"
+              : "border-stone-300 bg-[#f7f5f0] text-stone-800 hover:bg-stone-200/70 dark:border-stone-700 dark:bg-[#141311] dark:text-stone-200 dark:hover:bg-stone-800"
           }`}
         >
           <span aria-hidden="true">{liked ? "♥" : "♡"}</span>
           <span>{liked ? "მოწონებულია" : "მოწონება"}</span>
-          <span className="rounded-full bg-black/10 px-2 py-0.5 text-xs dark:bg-white/10">
-            {likesCount}
-          </span>
+          <span className="text-xs opacity-80">({likesCount})</span>
         </button>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+      <div className="rounded-md border border-stone-200 bg-white p-6 dark:border-stone-800 dark:bg-[#1c1a17]">
+        <h3 className="text-lg font-bold text-stone-900 dark:text-stone-100">
           კომენტარები ({comments.length})
         </h3>
 
         {commentsError && (
-          <p className="mt-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-amber-800 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200">
+          <p className="mt-3 rounded-md border border-amber-300 bg-amber-50 px-3.5 py-2.5 text-sm text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200">
             {commentsError}
           </p>
         )}
@@ -139,14 +137,14 @@ export default function PostEngagement({
               onChange={(e) => setAuthorName(e.target.value)}
               placeholder="თქვენი სახელი *"
               required
-              className="rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+              className="rounded-md border border-stone-300 bg-[#f7f5f0] px-3.5 py-2 text-sm text-stone-900 focus:border-stone-500 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-[#141311] dark:text-stone-100"
             />
             <input
               type="email"
               value={authorEmail}
               onChange={(e) => setAuthorEmail(e.target.value)}
               placeholder="ელ-ფოსტა (არასავალდებულო)"
-              className="rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+              className="rounded-md border border-stone-300 bg-[#f7f5f0] px-3.5 py-2 text-sm text-stone-900 focus:border-stone-500 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-[#141311] dark:text-stone-100"
             />
           </div>
           <textarea
@@ -155,7 +153,7 @@ export default function PostEngagement({
             onChange={(e) => setCommentBody(e.target.value)}
             placeholder="დაწერეთ კომენტარი *"
             required
-            className="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+            className="w-full rounded-md border border-stone-300 bg-[#f7f5f0] px-3.5 py-2 text-sm text-stone-900 focus:border-stone-500 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-[#141311] dark:text-stone-100"
           />
 
           {statusMessage && (
@@ -163,8 +161,8 @@ export default function PostEngagement({
               role="status"
               className={`text-sm font-medium ${
                 statusMessage.type === "success"
-                  ? "text-emerald-600 dark:text-emerald-400"
-                  : "text-rose-600 dark:text-rose-400"
+                  ? "text-emerald-700 dark:text-emerald-400"
+                  : "text-rose-700 dark:text-rose-400"
               }`}
             >
               {statusMessage.text}
@@ -174,32 +172,29 @@ export default function PostEngagement({
           <button
             type="submit"
             disabled={isSending}
-            className="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 disabled:opacity-60"
+            className="rounded-md bg-stone-900 px-5 py-2 text-sm font-semibold text-white hover:bg-orange-700 disabled:opacity-60 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-orange-500 dark:hover:text-white"
           >
             {isSending ? "იგზავნება..." : "კომენტარის დამატება"}
           </button>
         </form>
 
         {comments.length === 0 ? (
-          <p className="mt-6 rounded-xl bg-slate-50 p-4 text-sm text-slate-600 dark:bg-slate-950/60 dark:text-slate-400">
+          <p className="mt-6 rounded-md bg-[#f7f5f0] p-4 text-sm text-stone-600 dark:bg-[#141311] dark:text-stone-400">
             ამ სტატიაზე კომენტარები ჯერ არ არის — იყავით პირველი!
           </p>
         ) : (
-          <ul className="mt-6 space-y-3">
+          <ul className="mt-6 divide-y divide-stone-200 dark:divide-stone-800">
             {comments.map((comment) => (
-              <li
-                key={comment.id}
-                className="rounded-xl border border-slate-200/80 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/60"
-              >
+              <li key={comment.id} className="py-4 first:pt-0 last:pb-0">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h4 className="text-sm font-semibold text-slate-900 dark:text-white">
+                  <h4 className="text-sm font-semibold text-stone-900 dark:text-stone-100">
                     {comment.name}
                   </h4>
-                  <span className="text-xs text-slate-500 dark:text-slate-400">
+                  <span className="text-xs text-stone-500 dark:text-stone-400">
                     {comment.email}
                   </span>
                 </div>
-                <p className="mt-2 text-sm text-slate-700 dark:text-slate-300">
+                <p className="mt-1.5 text-sm text-stone-700 dark:text-stone-300">
                   {comment.body}
                 </p>
               </li>

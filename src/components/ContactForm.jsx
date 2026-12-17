@@ -51,7 +51,7 @@ export default function ContactForm() {
       setMessage("");
       setFeedback({
         type: "success",
-        text: `შეტყობინება წარმატებით გაიგზავნა სერვერზე (ID: #${response.id || 101})!`,
+        text: "თქვენი შეტყობინება წარმატებით გაიგზავნა!",
       });
     } catch (err) {
       setFeedback({
@@ -67,9 +67,9 @@ export default function ContactForm() {
     <div className="space-y-6">
       <form
         onSubmit={handleSubmit}
-        className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-slate-900"
+        className="space-y-4 rounded-md border border-stone-200 bg-white p-6 dark:border-stone-800 dark:bg-[#1c1a17]"
       >
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+        <h2 className="text-lg font-bold text-stone-900 dark:text-stone-100">
           მოგვწერეთ შეტყობინება
         </h2>
 
@@ -77,7 +77,7 @@ export default function ContactForm() {
           <div>
             <label
               htmlFor="contact-name"
-              className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+              className="block text-sm font-medium text-stone-700 dark:text-stone-300"
             >
               თქვენი სახელი *
             </label>
@@ -88,14 +88,14 @@ export default function ContactForm() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="მაგ: გიორგი"
-              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+              className="mt-1 w-full rounded-md border border-stone-300 bg-[#f7f5f0] px-3.5 py-2 text-sm text-stone-900 focus:border-stone-500 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-[#141311] dark:text-stone-100"
             />
           </div>
 
           <div>
             <label
               htmlFor="contact-email"
-              className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+              className="block text-sm font-medium text-stone-700 dark:text-stone-300"
             >
               ელ-ფოსტა *
             </label>
@@ -106,7 +106,7 @@ export default function ContactForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@example.com"
-              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+              className="mt-1 w-full rounded-md border border-stone-300 bg-[#f7f5f0] px-3.5 py-2 text-sm text-stone-900 focus:border-stone-500 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-[#141311] dark:text-stone-100"
             />
           </div>
         </div>
@@ -114,7 +114,7 @@ export default function ContactForm() {
         <div>
           <label
             htmlFor="contact-subject"
-            className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+            className="block text-sm font-medium text-stone-700 dark:text-stone-300"
           >
             თემა
           </label>
@@ -124,14 +124,14 @@ export default function ContactForm() {
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
             placeholder="მაგ: თანამშრომლობა ან უკუკავშირი"
-            className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+            className="mt-1 w-full rounded-md border border-stone-300 bg-[#f7f5f0] px-3.5 py-2 text-sm text-stone-900 focus:border-stone-500 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-[#141311] dark:text-stone-100"
           />
         </div>
 
         <div>
           <label
             htmlFor="contact-message"
-            className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+            className="block text-sm font-medium text-stone-700 dark:text-stone-300"
           >
             შეტყობინება *
           </label>
@@ -142,17 +142,17 @@ export default function ContactForm() {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="დაწერეთ თქვენი შეტყობინება..."
-            className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+            className="mt-1 w-full rounded-md border border-stone-300 bg-[#f7f5f0] px-3.5 py-2 text-sm text-stone-900 focus:border-stone-500 focus:bg-white focus:outline-none dark:border-stone-700 dark:bg-[#141311] dark:text-stone-100"
           />
         </div>
 
         {feedback && (
           <div
             role="status"
-            className={`rounded-xl border px-4 py-3 text-sm font-medium ${
+            className={`rounded-md border px-3.5 py-2.5 text-sm font-medium ${
               feedback.type === "success"
-                ? "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900/50 dark:bg-emerald-950/40 dark:text-emerald-200"
-                : "border-rose-200 bg-rose-50 text-rose-800 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-200"
+                ? "border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-900/50 dark:bg-emerald-950/40 dark:text-emerald-200"
+                : "border-rose-300 bg-rose-50 text-rose-800 dark:border-rose-900/50 dark:bg-rose-950/40 dark:text-rose-200"
             }`}
           >
             {feedback.text}
@@ -162,33 +162,30 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={isSending}
-          className="rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 disabled:opacity-60"
+          className="rounded-md bg-stone-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-orange-700 disabled:opacity-60 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-orange-500 dark:hover:text-white"
         >
-          {isSending ? "იგზავნება სერვერზე..." : "შეტყობინების გაგზავნა"}
+          {isSending ? "იგზავნება..." : "შეტყობინების გაგზავნა"}
         </button>
       </form>
 
       {sentHistory.length > 0 && (
         <section
           aria-labelledby="sent-history-heading"
-          className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+          className="rounded-md border border-stone-200 bg-white p-6 dark:border-stone-800 dark:bg-[#1c1a17]"
         >
           <h3
             id="sent-history-heading"
-            className="text-base font-bold text-slate-900 dark:text-white"
+            className="text-base font-bold text-stone-900 dark:text-stone-100"
           >
-            ამ სესიაში გაგზავნილი შეტყობინებები ({sentHistory.length})
+            გაგზავნილი შეტყობინებები ({sentHistory.length})
           </h3>
-          <ul className="mt-4 space-y-3">
+          <ul className="mt-4 divide-y divide-stone-200 dark:divide-stone-800">
             {sentHistory.map((item) => (
-              <li
-                key={item.id}
-                className="rounded-xl bg-slate-50 p-4 text-sm dark:bg-slate-950/60"
-              >
-                <p className="font-semibold text-slate-900 dark:text-white">
+              <li key={item.id} className="py-3 text-sm first:pt-0 last:pb-0">
+                <p className="font-semibold text-stone-900 dark:text-stone-100">
                   {item.subject} — {item.name}
                 </p>
-                <p className="mt-1 text-slate-600 dark:text-slate-400">
+                <p className="mt-1 text-stone-600 dark:text-stone-400">
                   {item.message}
                 </p>
               </li>

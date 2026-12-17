@@ -10,7 +10,7 @@ import {
 } from "@/lib/postsApi";
 
 export const metadata = {
-  title: "სტატიის დეტალები",
+  title: "სტატია",
   description: "წაიკითხეთ სტატიის სრული ტექსტი და კომენტარები.",
 };
 
@@ -40,32 +40,30 @@ async function PostDetailContent({ params }) {
   const author = authors.find((item) => item.id === post.userId);
 
   return (
-    <div className="space-y-10">
-      <article className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10 dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex flex-wrap items-center gap-3 text-xs">
-          <span className="rounded-full bg-blue-50 px-3.5 py-1 font-semibold text-blue-700 dark:bg-blue-950/70 dark:text-blue-300">
+    <div className="space-y-8">
+      <article className="rounded-md border border-stone-200 bg-white p-6 sm:p-10 dark:border-stone-800 dark:bg-[#1c1a17]">
+        <p className="text-xs font-medium text-stone-500 dark:text-stone-400">
+          <span className="text-orange-700 dark:text-orange-400">
             {post.category}
-          </span>
-          <span className="text-slate-500 dark:text-slate-400">
-            სტატია #{post.id} • {post.readingMinutes} წუთი საკითხავი
-          </span>
-        </div>
+          </span>{" "}
+          · სტატია #{post.id} · {post.readingMinutes} წუთი საკითხავი
+        </p>
 
-        <h1 className="mt-4 text-2xl font-extrabold capitalize text-slate-900 sm:text-4xl dark:text-white">
+        <h1 className="mt-3 text-2xl font-extrabold capitalize text-stone-900 sm:text-4xl dark:text-stone-100">
           {post.title}
         </h1>
 
-        <div className="mt-4 flex flex-wrap items-center gap-4 border-b border-slate-100 pb-5 text-sm text-slate-600 dark:border-slate-800 dark:text-slate-400">
+        <div className="mt-4 flex flex-wrap items-center gap-4 border-b border-stone-200 pb-4 text-sm text-stone-600 dark:border-stone-800 dark:text-stone-400">
           <span>
             ავტორი:{" "}
-            <strong className="text-slate-900 dark:text-white">
+            <strong className="text-stone-900 dark:text-stone-100">
               {author ? author.name : `ავტორი #${post.userId}`}
             </strong>
           </span>
           {author?.email && <span>{author.email}</span>}
         </div>
 
-        <div className="mt-6 space-y-4 text-base leading-relaxed text-slate-700 sm:text-lg dark:text-slate-300">
+        <div className="mt-6 space-y-4 text-base leading-relaxed text-stone-700 sm:text-lg dark:text-stone-300">
           <p>{post.body}</p>
         </div>
       </article>
@@ -82,21 +80,21 @@ async function PostDetailContent({ params }) {
 function PostDetailSkeleton() {
   return (
     <div className="space-y-6" aria-label="სტატია იტვირთება">
-      <div className="h-72 animate-pulse rounded-3xl bg-slate-200 dark:bg-slate-800" />
-      <div className="h-48 animate-pulse rounded-2xl bg-slate-200 dark:bg-slate-800" />
+      <div className="h-64 animate-pulse rounded-md bg-stone-200 dark:bg-stone-800" />
+      <div className="h-44 animate-pulse rounded-md bg-stone-200 dark:bg-stone-800" />
     </div>
   );
 }
 
 export default function SinglePostPage({ params }) {
   return (
-    <div className="mx-auto max-w-4xl space-y-6 px-4 py-10 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-3xl space-y-6 px-4 py-10 sm:px-6 sm:py-12">
       <nav aria-label="უკან დაბრუნება">
         <Link
           href="/posts"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:underline dark:text-blue-400"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-stone-600 hover:text-orange-700 dark:text-stone-400 dark:hover:text-orange-400"
         >
-          ← ყველა სტატიაზე დაბრუნება
+          ← ყველა სტატია
         </Link>
       </nav>
 

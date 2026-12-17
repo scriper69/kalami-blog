@@ -28,33 +28,27 @@ export default function Footer() {
   }, []);
 
   return (
-    <footer className="mt-16 border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3">
+    <footer className="mt-16 border-t border-stone-200 bg-[#f0ede6] dark:border-stone-800 dark:bg-[#191714]">
+      <div className="mx-auto flex max-w-5xl flex-col justify-between gap-6 px-4 py-10 sm:flex-row sm:items-center sm:px-6">
         <div>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white"
+            className="text-lg font-extrabold text-stone-900 dark:text-stone-100"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-xs font-extrabold text-white">
-              კ
-            </span>
-            <span>კალამი.ბლოგი</span>
+            კალამი<span className="text-orange-700 dark:text-orange-500">.</span>
           </Link>
-          <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
-            პერსონალური ბლოგი ვებ-ტექნოლოგიების, Next.js-ისა და თანამედროვე ციფრული პროდუქტების შესახებ.
+          <p className="mt-1.5 max-w-sm text-sm text-stone-600 dark:text-stone-400">
+            პერსონალური ბლოგი ტექნოლოგიების, დიზაინისა და ყოველდღიური დაკვირვებების შესახებ.
           </p>
         </div>
 
         <nav aria-label="ფუტერის ნავიგაცია">
-          <h2 className="text-sm font-semibold tracking-wide text-slate-900 uppercase dark:text-slate-100">
-            ნავიგაცია
-          </h2>
-          <ul className="mt-3 space-y-2">
+          <ul className="flex flex-wrap gap-5">
             {FOOTER_LINKS.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-sm text-slate-600 transition-colors hover:text-blue-600 dark:text-slate-400 dark:hover:text-blue-400"
+                  className="text-sm text-stone-700 hover:text-orange-700 dark:text-stone-300 dark:hover:text-orange-400"
                 >
                   {link.label}
                 </Link>
@@ -62,21 +56,12 @@ export default function Footer() {
             ))}
           </ul>
         </nav>
-
-        <div>
-          <h2 className="text-sm font-semibold tracking-wide text-slate-900 uppercase dark:text-slate-100">
-            პლატფორმა
-          </h2>
-          <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
-            ტექნოლოგიური ჩანაწერები, პრაქტიკული სტატიები და იდეების გაზიარება ყოველდღიურად.
-          </p>
-        </div>
       </div>
 
-      <div className="border-t border-slate-200/80 py-5 dark:border-slate-800/80">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 text-xs text-slate-500 sm:flex-row sm:px-6 dark:text-slate-400">
-          <p>© {currentYear} კალამი.ბლოგი — ყველა უფლება დაცულია.</p>
-          <p>შექმნილია თბილისში</p>
+      <div className="border-t border-stone-200/80 py-4 dark:border-stone-800">
+        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 px-4 text-xs text-stone-500 sm:flex-row sm:px-6 dark:text-stone-400">
+          <p>© {currentYear} კალამი — ყველა უფლება დაცულია</p>
+          <p>თბილისი</p>
         </div>
       </div>
     </footer>

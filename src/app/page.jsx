@@ -3,13 +3,6 @@ import Link from "next/link";
 import HomeTopicExplorer from "@/components/HomeTopicExplorer";
 import { fetchPostsSafe } from "@/lib/postsApi";
 
-const BLOG_STATS = [
-  { label: "გამოქვეყნებული სტატია", value: "100+" },
-  { label: "ძირითადი რუბრიკა", value: "4" },
-  { label: "ავტორები", value: "10+" },
-  { label: "სტატიების დამატება", value: "ღიაა" },
-];
-
 async function FeaturedPostsSection() {
   const { posts, error } = await fetchPostsSafe(6);
 
@@ -17,59 +10,62 @@ async function FeaturedPostsSection() {
     return (
       <div
         role="status"
-        className="rounded-2xl border border-amber-200 bg-amber-50 p-6 text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200"
+        className="rounded-md border border-amber-300 bg-amber-50 p-5 text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200"
       >
-        <h3 className="text-lg font-semibold">
+        <p className="font-semibold">
           სერვერიდან სტატიების წამოღება დროებით ვერ მოხერხდა
-        </h3>
-        <p className="mt-1 text-sm opacity-90">
-          {error || "სტატიების სია ცარიელია."} შეგიძლიათ გადახვიდეთ სტატიების გვერდზე და სცადოთ ხელახლა ან შექმნათ ახალი პოსტი ლოკალურად.
+        </p>
+        <p className="mt-1 text-sm">
+          {error || "სტატიების სია ცარიელია."} შეგიძლიათ გადახვიდეთ სტატიების გვერდზე და დაამატოთ ახალი ჩანაწერი.
         </p>
         <Link
           href="/posts"
-          className="mt-4 inline-flex rounded-lg bg-amber-600 px-4 py-2 text-sm font-medium text-white hover:bg-amber-700"
+          className="mt-3 inline-block text-sm font-semibold underline"
         >
-          სტატიების მართვაზე გადასვლა
+          სტატიების გვერდზე გადასვლა
         </Link>
       </div>
     );
   }
 
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-5 sm:grid-cols-2">
       {posts.map((post) => (
         <article
           key={post.id}
-          className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+          className="flex flex-col justify-between rounded-md border border-stone-200 bg-white p-5 transition-colors hover:border-stone-400 dark:border-stone-800 dark:bg-[#1c1a17] dark:hover:border-stone-600"
         >
           <div>
-            <div className="flex items-center justify-between gap-2 text-xs">
-              <span className="rounded-full bg-blue-50 px-3 py-1 font-semibold text-blue-700 dark:bg-blue-950/70 dark:text-blue-300">
+            <p className="text-xs font-medium text-stone-500 dark:text-stone-400">
+              <span className="text-orange-700 dark:text-orange-400">
                 {post.category}
-              </span>
-              <span className="text-slate-500 dark:text-slate-400">
-                {post.readingMinutes} წთ საკითხავი
-              </span>
-            </div>
+              </span>{" "}
+              · {post.readingMinutes} წთ საკითხავი
+            </p>
 
-            <h3 className="mt-4 line-clamp-2 text-lg font-bold capitalize text-slate-900 dark:text-white">
-              {post.title}
+            <h3 className="mt-2 line-clamp-2 text-lg font-bold capitalize text-stone-900 dark:text-stone-100">
+              <Link
+                href={`/posts/${post.id}`}
+                className="hover:text-orange-700 dark:hover:text-orange-400"
+              >
+                {post.title}
+              </Link>
             </h3>
 
-            <p className="mt-2.5 line-clamp-3 text-sm text-slate-600 dark:text-slate-400">
+            <p className="mt-2 line-clamp-3 text-sm text-stone-600 dark:text-stone-400">
               {post.body}
             </p>
           </div>
 
-          <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
-            <span className="text-xs text-slate-500 dark:text-slate-400">
-              სტატია #{post.id}
+          <div className="mt-4 flex items-center justify-between border-t border-stone-100 pt-3 text-xs dark:border-stone-800">
+            <span className="text-stone-500 dark:text-stone-400">
+              ჩანაწერი #{post.id}
             </span>
             <Link
               href={`/posts/${post.id}`}
-              className="text-sm font-semibold text-blue-600 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+              className="font-semibold text-stone-900 hover:text-orange-700 dark:text-stone-200 dark:hover:text-orange-400"
             >
-              სრულად ნახვა →
+              წაკითხვა →
             </Link>
           </div>
         </article>
@@ -80,11 +76,11 @@ async function FeaturedPostsSection() {
 
 function FeaturedPostsFallback() {
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" aria-label="იტვირთება">
-      {[1, 2, 3].map((item) => (
+    <div className="grid gap-5 sm:grid-cols-2" aria-label="იტვირთება">
+      {[1, 2, 3, 4].map((item) => (
         <div
           key={item}
-          className="h-56 animate-pulse rounded-2xl border border-slate-200 bg-slate-100 p-6 dark:border-slate-800 dark:bg-slate-900"
+          className="h-44 animate-pulse rounded-md border border-stone-200 bg-stone-200/60 dark:border-stone-800 dark:bg-stone-800/60"
         />
       ))}
     </div>
@@ -93,68 +89,42 @@ function FeaturedPostsFallback() {
 
 export default function HomePage() {
   return (
-    <div className="mx-auto max-w-6xl space-y-14 px-4 py-10 sm:px-6 sm:py-14">
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 px-6 py-12 text-white shadow-lg sm:px-12 sm:py-16">
-        <div className="max-w-2xl">
-          <span className="inline-flex items-center rounded-full border border-blue-400/30 bg-blue-500/20 px-3.5 py-1 text-xs font-medium text-blue-200">
-            პერსონალური ტექ-ბლოგი
-          </span>
-          <h1 className="mt-5 text-3xl leading-tight font-extrabold tracking-tight sm:text-5xl">
-            იდეები, კოდი და ისტორიები თანამედროვე ვებზე
-          </h1>
-          <p className="mt-4 text-base text-slate-300 sm:text-lg">
-            „კალამი.ბლოგი“ არის სივრცე, სადაც თავმოყრილია სტატიები, ტექნიკური ჩანაწერები და მოსაზრებები ვებ-ტექნოლოგიებსა და დიზაინზე.
-          </p>
+    <div className="mx-auto max-w-5xl space-y-12 px-4 py-10 sm:px-6 sm:py-12">
+      <section className="border-b border-stone-300 pb-8 dark:border-stone-800">
+        <h1 className="max-w-2xl text-3xl leading-tight font-extrabold tracking-tight text-stone-900 sm:text-4xl dark:text-stone-100">
+          ჩანაწერები ვებ-დეველოპმენტზე, დიზაინსა და იდეებზე
+        </h1>
+        <p className="mt-3 max-w-2xl text-base text-stone-600 dark:text-stone-400">
+          „კალამი“ არის პერსონალური ბლოგი, სადაც ქვეყნდება სტატიები თანამედროვე ვებ-ტექნოლოგიებისა და ინტერფეისების შესახებ. შეგიძლიათ წაიკითხოთ არსებული პოსტები ან დაამატოთ საკუთარი.
+        </p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/posts"
-              className="rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-500"
-            >
-              სტატიების ნახვა
-            </Link>
-            <Link
-              href="/about"
-              className="rounded-xl border border-white/20 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition-colors hover:bg-white/20"
-            >
-              ჩვენ შესახებ
-            </Link>
-          </div>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link
+            href="/posts"
+            className="rounded-md bg-stone-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-orange-700 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-orange-500 dark:hover:text-white"
+          >
+            სტატიების ნახვა
+          </Link>
+          <Link
+            href="/about"
+            className="rounded-md border border-stone-300 px-5 py-2.5 text-sm font-medium text-stone-800 transition-colors hover:bg-stone-200/60 dark:border-stone-700 dark:text-stone-200 dark:hover:bg-stone-800"
+          >
+            ბლოგის შესახებ
+          </Link>
         </div>
       </section>
 
-      <section aria-label="ბლოგის მაჩვენებლები" className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        {BLOG_STATS.map((stat) => (
-          <div
-            key={stat.label}
-            className="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900"
+      <section aria-labelledby="featured-posts-heading" className="space-y-5">
+        <div className="flex items-baseline justify-between gap-4">
+          <h2
+            id="featured-posts-heading"
+            className="text-xl font-bold text-stone-900 sm:text-2xl dark:text-stone-100"
           >
-            <p className="text-2xl font-extrabold text-blue-600 dark:text-blue-400">
-              {stat.value}
-            </p>
-            <p className="mt-1 text-xs font-medium text-slate-600 sm:text-sm dark:text-slate-400">
-              {stat.label}
-            </p>
-          </div>
-        ))}
-      </section>
-
-      <section aria-labelledby="featured-posts-heading" className="space-y-6">
-        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-          <div>
-            <span className="text-xs font-semibold tracking-wider text-blue-600 uppercase dark:text-blue-400">
-              რჩეული პუბლიკაციები
-            </span>
-            <h2
-              id="featured-posts-heading"
-              className="mt-1 text-2xl font-bold text-slate-900 sm:text-3xl dark:text-white"
-            >
-              უახლესი სტატიები
-            </h2>
-          </div>
+            ბოლო სტატიები
+          </h2>
           <Link
             href="/posts"
-            className="text-sm font-semibold text-blue-600 hover:underline dark:text-blue-400"
+            className="text-sm font-semibold text-orange-700 hover:underline dark:text-orange-400"
           >
             ყველა სტატია →
           </Link>

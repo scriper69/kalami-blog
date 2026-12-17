@@ -17,14 +17,11 @@ export default function Error({ error, retry, reset }) {
   };
 
   return (
-    <section className="mx-auto flex min-h-[60vh] max-w-2xl flex-col items-center justify-center px-4 py-16 text-center">
-      <span className="rounded-full bg-rose-100 px-4 py-1 text-xs font-semibold text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
+    <section className="mx-auto flex min-h-[60vh] max-w-xl flex-col items-center justify-center px-4 py-16 text-center">
+      <h1 className="text-3xl font-extrabold text-stone-900 dark:text-stone-100">
         დაფიქსირდა შეცდომა
-      </span>
-      <h1 className="mt-4 text-3xl font-extrabold text-slate-900 dark:text-white">
-        უი, რაღაც შეცდომა მოხდა
       </h1>
-      <p className="mt-3 text-sm text-slate-600 sm:text-base dark:text-slate-400">
+      <p className="mt-3 text-sm text-stone-600 sm:text-base dark:text-stone-400">
         {error?.message ||
           "გვერდის ჩატვირთვისას მოულოდნელი პრობლემა წარმოიშვა. სცადეთ თავიდან."}
       </p>
@@ -33,15 +30,15 @@ export default function Error({ error, retry, reset }) {
         <button
           type="button"
           onClick={handleRetry}
-          className="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+          className="rounded-md bg-stone-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-orange-700 dark:bg-stone-100 dark:text-stone-900"
         >
           თავიდან ცდა
         </button>
         <Link
           href="/"
-          className="rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+          className="rounded-md border border-stone-300 px-5 py-2.5 text-sm font-medium text-stone-700 hover:bg-stone-100 dark:border-stone-700 dark:text-stone-200 dark:hover:bg-stone-800"
         >
-          მთავარ გვერდზე დაბრუნება
+          მთავარი გვერდი
         </Link>
       </div>
     </section>

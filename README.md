@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# კალამი.ბლოგი — პერსონალური ბლოგი (Next.js App Router)
 
-## Getting Started
+თანამედროვე, რესპონსიული და სემანტიკურად გამართული ქართული პერსონალური ბლოგი, შექმნილი მესამე მოდულის ფინალური პროექტის მოთხოვნების სრული დაცვით.
 
-First, run the development server:
+## ძირითადი ფუნქციონალი და მოთხოვნების შესრულება
+
+- **რესპონსიული და სემანტიკური HTML**: გამოყენებულია `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>` და Tailwind CSS ბადე ყველა ეკრანის ზომისთვის.
+- **გვერდები (5+ მარშრუტი)**:
+  - `/` — მთავარი გვერდი (SSR რჩეული სტატიები + CSR ინტერაქტიული თემების გზამკვლევი)
+  - `/posts` — სტატიების კატალოგი ძიებით, ფილტრაციით და სრული CRUD მართვით
+  - `/posts/[id]` — დინამიური მარშრუტი ინდივიდუალური სტატიისა და კომენტარებისთვის
+  - `/about` — პროექტისა და ტექნოლოგიების გვერდი
+  - `/contact` — საკონტაქტო გვერდი სერვერზე შეტყობინების გაგზავნით (`POST`)
+- **ნავიგაცია**: ჰედერში 4 ბმული + მობილური მენიუ (`useState`), ფუტერში 4 ბმული + დინამიური წელი (`new Date().getFullYear()`).
+- **სპეცგვერდები**: `src/app/loading.jsx`, `src/app/posts/loading.jsx`, `src/app/error.jsx`, `src/app/not-found.jsx`.
+- **SSR & CSR + მონაცემების წამოღება**: სერვერული წამოღება (`fetchPostsSafe`, `fetchPostById`, `fetchAuthorsSafe`) და კლიენტური ოპერაციები (`useState`, `useEffect`, `.map()`, Conditional Rendering).
+- **CRUD ოპერაციები**:
+  - **Create**: ახალი სტატიის დამატება (`POST`) და კონტაქტის/კომენტარის გაგზავნა
+  - **Read**: სტატიების სიისა და დინამიური გვერდის წაკითხვა (`GET`)
+  - **Update**: სტატიის რედაქტირება (`PUT`)
+  - **Delete**: სტატიის წაშლა (`DELETE`)
+
+## ლოკალურად გაშვება
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+შემდეგ გახსენით `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## პროდაქშენ ბილდის შემოწმება
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm run build
+```
 
-## Learn More
+## GitHub-ზე ატვირთვა და Vercel / Netlify ჰოსტინგი
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. შექმენით ახალი რეპოზიტორია GitHub-ზე.
+2. დააკავშირეთ ლოკალური პროექტი და ატვირთეთ კომიტები:
+   ```bash
+   git remote add origin https://github.com/<თქვენი-მომხმარებელი>/<რეპოს-სახელი>.git
+   git push -u origin main
+   ```
+3. შედით [Vercel](https://vercel.com) ან [Netlify](https://netlify.com)-ზე, აირჩიეთ თქვენი GitHub რეპოზიტორია და დააჭირეთ **Deploy**.

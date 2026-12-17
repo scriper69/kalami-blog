@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Noto_Sans_Georgian, Geist_Mono } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -30,7 +31,13 @@ export default function RootLayout({ children }) {
       className={`${notoGeorgian.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-[var(--background)] text-[var(--foreground)]">
-        <Header />
+        <Suspense
+          fallback={
+            <header className="h-[65px] border-b border-slate-200/80 bg-white/90 dark:border-slate-800 dark:bg-slate-950/90" />
+          }
+        >
+          <Header />
+        </Suspense>
         <main className="flex-1">{children}</main>
         <Footer />
       </body>

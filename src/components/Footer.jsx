@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 
 const FOOTER_LINKS = [
@@ -10,7 +11,21 @@ const FOOTER_LINKS = [
 ];
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
+  const [currentYear, setCurrentYear] = useState(2026);
+
+  useEffect(() => {
+    let active = true;
+    async function syncYear() {
+      const year = new Date().getFullYear();
+      if (active) {
+        setCurrentYear(year);
+      }
+    }
+    syncYear();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <footer className="mt-16 border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">

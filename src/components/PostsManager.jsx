@@ -139,7 +139,6 @@ export default function PostsManager({
     setCategory(post.category || BLOG_CATEGORIES[0]);
     setIsFormOpen(true);
     setFeedback(null);
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const closeForm = () => {
@@ -358,110 +357,118 @@ export default function PostsManager({
       </section>
 
       {isFormOpen && (
-        <section
-          aria-labelledby="crud-form-heading"
-          className="rounded-2xl border border-blue-200 bg-white p-6 shadow-md dark:border-blue-900/50 dark:bg-slate-900"
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs"
+          onClick={closeForm}
         >
-          <div className="flex items-center justify-between gap-4">
-            <h2
-              id="crud-form-heading"
-              className="text-xl font-bold text-slate-900 dark:text-white"
-            >
-              {editingPostId !== null
-                ? `სტატია #${editingPostId}-ის რედაქტირება`
-                : "ახალი სტატიის შექმნა"}
-            </h2>
-            <button
-              type="button"
-              onClick={closeForm}
-              className="text-sm font-medium text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
-            >
-              გაუქმება
-            </button>
-          </div>
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="crud-form-heading"
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-blue-200 bg-white p-6 shadow-xl dark:border-blue-900/50 dark:bg-slate-900"
+          >
+            <div className="flex items-center justify-between gap-4">
+              <h2
+                id="crud-form-heading"
+                className="text-xl font-bold text-slate-900 dark:text-white"
+              >
+                {editingPostId !== null
+                  ? `სტატია #${editingPostId}-ის რედაქტირება`
+                  : "ახალი სტატიის შექმნა"}
+              </h2>
+              <button
+                type="button"
+                onClick={closeForm}
+                className="text-sm font-medium text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
+              >
+                გაუქმება
+              </button>
+            </div>
 
-          <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-            <div className="grid gap-4 sm:grid-cols-3">
-              <div className="sm:col-span-2">
-                <label
-                  htmlFor="post-title"
-                  className="block text-sm font-medium text-slate-700 dark:text-slate-300"
-                >
-                  სტატიის სათაური
-                </label>
-                <input
-                  id="post-title"
-                  type="text"
-                  required
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  placeholder="მაგ: როგორ ავაწყოთ სწრაფი აპლიკაცია Next.js-ით"
-                  className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white"
-                />
+            <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+              <div className="grid gap-4 sm:grid-cols-3">
+                <div className="sm:col-span-2">
+                  <label
+                    htmlFor="post-title"
+                    className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+                  >
+                    სტატიის სათაური
+                  </label>
+                  <input
+                    id="post-title"
+                    type="text"
+                    required
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                    placeholder="მაგ: როგორ ავაწყოთ სწრაფი აპლიკაცია Next.js-ით"
+                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="post-category"
+                    className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+                  >
+                    კატეგორია
+                  </label>
+                  <select
+                    id="post-category"
+                    value={category}
+                    onChange={(e) => setCategory(e.target.value)}
+                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                  >
+                    {BLOG_CATEGORIES.map((cat) => (
+                      <option key={cat} value={cat}>
+                        {cat}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
 
               <div>
                 <label
-                  htmlFor="post-category"
+                  htmlFor="post-body"
                   className="block text-sm font-medium text-slate-700 dark:text-slate-300"
                 >
-                  კატეგორია
+                  სტატიის ტექსტი
                 </label>
-                <select
-                  id="post-category"
-                  value={category}
-                  onChange={(e) => setCategory(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white"
-                >
-                  {BLOG_CATEGORIES.map((cat) => (
-                    <option key={cat} value={cat}>
-                      {cat}
-                    </option>
-                  ))}
-                </select>
+                <textarea
+                  id="post-body"
+                  rows={4}
+                  required
+                  value={body}
+                  onChange={(e) => setBody(e.target.value)}
+                  placeholder="დაწერეთ სტატიის ძირითადი შინაარსი..."
+                  className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                />
               </div>
-            </div>
 
-            <div>
-              <label
-                htmlFor="post-body"
-                className="block text-sm font-medium text-slate-700 dark:text-slate-300"
-              >
-                სტატიის ტექსტი
-              </label>
-              <textarea
-                id="post-body"
-                rows={4}
-                required
-                value={body}
-                onChange={(e) => setBody(e.target.value)}
-                placeholder="დაწერეთ სტატიის ძირითადი შინაარსი..."
-                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white"
-              />
-            </div>
-
-            <div className="flex justify-end gap-3">
-              <button
-                type="button"
-                onClick={closeForm}
-                className="rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
-              >
-                დახურვა
-              </button>
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="rounded-xl bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 disabled:opacity-60"
-              >
-                {isSubmitting
-                  ? "იგზავნება..."
-                  : editingPostId !== null
-                  ? "ცვლილებების შენახვა"
-                  : "გამოქვეყნება"}
-              </button>
-            </div>
-          </form>
-        </section>
+              <div className="flex justify-end gap-3">
+                <button
+                  type="button"
+                  onClick={closeForm}
+                  className="rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                >
+                  დახურვა
+                </button>
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="rounded-xl bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 disabled:opacity-60"
+                >
+                  {isSubmitting
+                    ? "იგზავნება..."
+                    : editingPostId !== null
+                    ? "ცვლილებების შენახვა"
+                    : "გამოქვეყნება"}
+                </button>
+              </div>
+            </form>
+          </section>
+        </div>
       )}
 
       <div className="flex items-center justify-between text-sm text-slate-600 dark:text-slate-400">
